@@ -120,20 +120,6 @@ git add app.py
 expect_pass --staged
 reset
 
-label="review body line is scanned"
-mkdir -p .engsys/reviews
-printf 'blob: %s\nnote: key %s\n' "$(printf 'a%.0s' $(seq 1 40))" "$fake" > .engsys/reviews/x.review
-git add .engsys/reviews/x.review
-expect_fail --staged
-reset
-
-label="review metadata line is skipped"
-mkdir -p .engsys/reviews
-printf 'blob: %s\n' "$(printf 'a%.0s' $(seq 1 40))" > .engsys/reviews/x.review
-git add .engsys/reviews/x.review
-expect_pass --staged
-reset
-
 label="--range finds added key"
 base=$(git rev-parse HEAD)
 printf 'KEY=%s\n' "$fake" > app.txt

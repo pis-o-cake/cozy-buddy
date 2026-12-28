@@ -9,7 +9,6 @@ cd "$root"
 failed=0
 
 engsys docs check --project . || failed=1
-engsys review check --project . || failed=1
 
 # 기밀 검사는 변경 여부와 무관하게 항상 돈다. base 가 있으면 그 이후 추가분도 아래에서 검사한다.
 sh scripts/tests/test-check-secrets.sh || failed=1

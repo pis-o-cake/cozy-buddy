@@ -1,11 +1,3 @@
-system:
-  profile: 'baseline'
-
-project:
-  name: 'cozy-buddy'
-  source-of-truth:
-    design: 'docs/'
-
 commands:
   verify: 'sh scripts/verify.sh'
 
@@ -61,8 +53,6 @@ vcs:
       commit-deadline: 'ask'
 
 documentation:
-  generated: []
-  architecture: 'docs/architecture/README.md'
   authoring:
     assign:
       - path: 'README.md'
@@ -86,21 +76,3 @@ documentation:
     exempt:
       - '.claude'
       - 'docs/diagrams'
-  review:
-    scopes:
-      - 'README.md'
-      - 'docs/review'
-      - 'docs/scope'
-      - 'docs/adr'
-      - 'docs/design'
-      - 'docs/architecture'
-      - 'docs/spike'
-      - 'docs/plan'
-      - 'docs/ui'
-  lifecycle:
-    design:
-      path: 'docs/design'
-      frozen-status: ['implemented']
-    adr:
-      path: 'docs/adr'
-      frozen-status: ['accepted']
