@@ -1,12 +1,4 @@
 {
-  "extraKnownMarketplaces": {
-    "engineering-system": {
-      "source": {
-        "source": "github",
-        "repo": "pis-o-cake/engineering-system"
-      }
-    }
-  },
   "permissions": {
     "deny": [
       "Read(./.env)",
@@ -15,7 +7,17 @@
       "Read(./**/.env.local)"
     ]
   },
-  "enabledPlugins": {
-    "engsys@engineering-system": true
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/merge-request.sh\""
+          }
+        ]
+      }
+    ]
   }
 }

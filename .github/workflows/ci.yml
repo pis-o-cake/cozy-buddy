@@ -75,8 +75,6 @@ jobs:
           echo "$RUNNER_TEMP/engineering-system/bin" >> "$GITHUB_PATH"
       - name: Docs contract
         run: engsys docs check --project .
-      - name: Review records
-        run: engsys review check --project .
       - name: Secret scanner self-test
         run: sh scripts/tests/test-check-secrets.sh
       - name: Secret scan (tree)

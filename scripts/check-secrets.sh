@@ -65,8 +65,8 @@ scan_pattern() {
 }
 
 scan_stream() {
-  # 허용 마커 줄과 리뷰 기록의 메타데이터 줄(blob 해시 등)만 제외한다. 리뷰 본문은 검사한다.
-  grep -v -F -e "$ALLOW_MARKER" "$stream" | grep -v -E -e '^\.engsys/reviews/[^:]+:[0-9]+:(engsys-document-review|document|blob|decision|reviewer|audience|purpose):' > "$stream.f" || true
+  # 허용 마커가 있는 줄만 제외한다.
+  grep -v -F -e "$ALLOW_MARKER" "$stream" > "$stream.f" || true
   mv "$stream.f" "$stream"
   # IMPORTANT: 'task-…' 같은 단어 속 'sk-'를 잡지 않도록 앞 글자가 영숫자가 아닐 때만 본다.
   scan_pattern 'OpenAI API key' '(^|[^A-Za-z0-9])sk-(proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}'
